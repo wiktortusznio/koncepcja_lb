@@ -1,0 +1,14 @@
+---
+// Subtelny ozdobnik inspirowany gzymsem: linia – profil – romb – profil – linia.
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<div class:list={['ornament', cls]} aria-hidden="true">
+  <span class="ornament__line"></span>
+  <svg viewBox="0 0 64 14" fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M0 7h18M46 7h18" />
+    <path d="M18 3h6v8h-6M46 3h-6v8h6" />
+    <path d="M32 1.5 37.5 7 32 12.5 26.5 7Z" />
+  </svg>
+  <span class="ornament__line"></span>
+</div>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+---
+<Base title="Polityka prywatności – LUBREN (koncepcja strony)" description="Polityka prywatności – wstępna koncepcja strony firmy LUBREN. Treść do uzupełnienia.">
+  {site.demo && (
+    <div class="concept-bar"><p>{site.concept.text} <a href={site.concept.url} rel="noopener">witrynownia.com</a></p></div>
+  )}
+  <header class="header is-static">
+    <div class="header__inner wrap">
+      <a href={url('')} class="header__logo" aria-label="LUBREN – strona główna"><Logo /></a>
+    </div>
+  </header>
+  <main class="section">
+    <div class="wrap" style="max-width: 46rem;">
+      <p class="eyebrow">Informacje prawne</p>
+      <h1 class="h2">Polityka prywatności</h1>
+      <p style="margin-top:1.5rem">Administratorem danych przesłanych przez formularz jest {site.legalName}, {site.address.street}, {site.address.postalCode} {site.address.city}.</p>
+      <p><span class="todo">DO UZUPEŁNIENIA</span> Pełna treść polityki prywatności zostanie przygotowana razem z właścicielką firmy.</p>
+      <a class="link-arrow" href={url('')}>Wróć na stronę główną</a>
+    </div>
+  </main>
+</Base>

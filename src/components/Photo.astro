@@ -1,0 +1,36 @@
+---
+import { url } from '../lib/url';
+
+interface Props {
+  file: string;
+  alt: string;
+  label: string;
+  eager?: boolean;
+  class?: string;
+  width?: number;
+  height?: number;
+  sizes?: string;
+}
+const { file, alt, label, eager = false, class: cls, width = 1200, height = 1500 } = Astro.props;
+---
+<div class:list={['photo', cls]}>
+  <div class="photo__ph" aria-hidden="true">
+    <svg class="photo__ph-arch" viewBox="0 0 60 72" fill="none" stroke="currentColor" stroke-width="1">
+      <path d="M8 70V32a22 22 0 0 1 44 0v38" />
+      <path d="M16 70V34a14 14 0 0 1 28 0v36" />
+      <path d="M2 70h56" />
+    </svg>
+    <span class="photo__ph-label">{label}</span>
+    <span class="photo__ph-file">zdjecia/{file}</span>
+  </div>
+  <img
+    src={url(`zdjecia/${file}`)}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={eager ? 'high' : undefined}
+    onerror="this.remove()"
+  />
+</div>
