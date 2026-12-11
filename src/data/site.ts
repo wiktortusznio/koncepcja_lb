@@ -13,7 +13,7 @@ export const site = {
   since: 2005,
 
   /** Prawdziwe logo firmy (gryf + napis), przezroczyste tło. */
-  logo: { file: 'zdjecia/lubren-logo.png', alt: 'LUBREN', width: 310, height: 68 },
+  logo: { file: 'zdjecia/lubren-logo.svg', alt: 'LUBREN', width: 294, height: 68 },
 
   phone: '(81) 525 26 17',
   phoneHref: 'tel:+48815252617',
@@ -115,13 +115,13 @@ export const site = {
   featuredProjects: [
     { file: 'teatr-wielki.jpg', name: 'Teatr Wielki – Opera Narodowa', place: 'Warszawa', cat: 'publiczne' },
     { file: 'katedra-zamosc.jpg', name: 'Katedra w Zamościu', place: 'Zamość', cat: 'swiatynie' },
-    { file: 'dominikanie-lublin.jpg', name: 'Klasztor oo. Dominikanów', place: 'Lublin', cat: 'swiatynie' },
+    { file: 'dominikanie-lublin.jpg', name: 'Klasztor oo. Dominikanów', place: 'Lublin', cat: 'swiatynie', award: 'Laur Konserwatorski 2013' },
     { file: 'cerkiew-dolhobyczow.jpg', name: 'Cerkiew pw. św. Symeona Słupnika', place: 'Dołhobyczów', cat: 'cerkwie' },
     { file: 'willa-rozana.jpg', name: 'Willa Różana', place: 'Nałęczów', cat: 'kamienice' },
     { file: 'sad-lublin.jpg', name: 'Sąd Okręgowy, Plac Czechowicza 1', place: 'Lublin', cat: 'publiczne' },
     { file: 'kamienica-rynek4.jpg', name: 'Kamienica Rynek 4 – Trybunalska', place: 'Lublin', cat: 'kamienice' },
     { file: 'zoo-zamosc.jpg', name: 'ZOO – wybieg dla żyraf i innych zwierząt Afryki', place: 'Zamość', cat: 'publiczne' },
-  ] as { file: string; name: string; place: string; cat: CategoryId }[],
+  ] as { file: string; name: string; place: string; cat: CategoryId; award?: string }[],
 
   /** Pełna lista realizacji 2005–2015 z obecnej strony (kolejność jak u firmy). */
   allProjects: [
@@ -129,7 +129,7 @@ export const site = {
     { name: 'Sąd Okręgowy w Radomiu', cat: 'publiczne' },
     { name: 'Sąd Okręgowy w Lublinie – wozownia', cat: 'publiczne' },
     { name: 'Klasztor oo. Bernardynów w Hrubieszowie', cat: 'swiatynie' },
-    { name: 'Klasztor oo. Bernardynów w Radecznicy', cat: 'swiatynie' },
+    { name: 'Klasztor oo. Bernardynów w Radecznicy', cat: 'swiatynie', award: 'Wyróżnienie „DOM 2011”' },
     { name: 'Kościół Wniebowzięcia NMP w Skierbieszowie', cat: 'swiatynie' },
     { name: 'Kościół pw. św. Marii Magdaleny w Łęcznej', cat: 'swiatynie' },
     { name: 'Kamienice Staromiejskie w Przemyślu', cat: 'kamienice' },
@@ -142,7 +142,7 @@ export const site = {
     { name: 'Cerkiew Zaśnięcia NMP w Szczebrzeszynie', cat: 'cerkwie' },
     { name: 'Klasztor oo. Kapucynów w Lublinie', cat: 'swiatynie' },
     { name: 'Cerkiew pw. św. Symeona Słupnika w Dołhobyczowie', cat: 'cerkwie' },
-    { name: 'Klasztor oo. Dominikanów w Lublinie', cat: 'swiatynie' },
+    { name: 'Klasztor oo. Dominikanów w Lublinie', cat: 'swiatynie', award: 'Laur Konserwatorski 2013' },
     { name: 'Kamienica Rynek 4 w Lublinie – Trybunalska', cat: 'kamienice' },
     { name: 'Katedra w Zamościu', cat: 'swiatynie' },
     { name: 'Dzwonnica – wieża widokowa w Zamościu', cat: 'swiatynie' },
@@ -153,12 +153,30 @@ export const site = {
     { name: 'Kamienica przy ul. Niecałej 3 w Lublinie', cat: 'kamienice' },
     { name: 'Hotel Alter w Lublinie, ul. Grodzka 30', cat: 'publiczne' },
     { name: 'Sąd Okręgowy w Lublinie, Plac Czechowicza 1', cat: 'publiczne' },
-  ] as { name: string; cat: CategoryId }[],
+  ] as { name: string; cat: CategoryId; award?: string }[],
 
   awards: [
-    { label: 'Dyplom' },
-    { label: 'Wyróżnienie' },
-    { label: 'Dyplom' },
+    {
+      file: 'laur-2015.jpg',
+      year: '2015',
+      title: 'Laur Konserwatorski',
+      org: 'Nagroda Lubelskiego Wojewódzkiego Konserwatora Zabytków',
+      work: 'Remont i konserwacja wnętrz Sądu Rejonowego Lublin-Zachód w Lublinie',
+    },
+    {
+      file: 'laur-2013.jpg',
+      year: '2013',
+      title: 'Laur Konserwatorski',
+      org: 'Nagroda Lubelskiego Wojewódzkiego Konserwatora Zabytków',
+      work: 'Remont i konserwacja Kaplicy Tyszkiewiczów w bazylice oo. Dominikanów w Lublinie',
+    },
+    {
+      file: 'wyroznienie.jpg',
+      year: '2011',
+      title: 'Wyróżnienie w konkursie „DOM 2011” o Kryształową Cegłę',
+      org: 'Kategoria: rewaloryzacja obiektów zabytkowych',
+      work: 'Klasztor oo. Bernardynów w Radecznicy',
+    },
   ],
 
   audiences: [

@@ -118,8 +118,8 @@ address { font-style: normal; }
 
 /* ---------- Logo (prawdziwe logo firmy, przezroczyste tło) ---------- */
 .logo { display: inline-flex; align-items: center; }
-.logo__img { height: 34px; width: auto; }
-@media (min-width: 1024px) { .logo__img { height: 38px; } }
+.logo__img { height: 36px; width: auto; }
+@media (min-width: 1024px) { .logo__img { height: 40px; } }
 .footer .logo__img { height: 40px; }
 
 /* ---------- Zdjęcia + zaślepki ---------- */
@@ -389,21 +389,48 @@ address { font-style: normal; }
   content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.6;
   background: radial-gradient(ellipse 50% 40% at 50% 0%, rgba(217, 165, 78, 0.12), transparent 70%);
 }
+.awards__lead { text-align: center; color: var(--on-dark-muted); max-width: 40rem; margin: -1.5rem auto 3rem; }
 .awards__wall {
-  display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: 1.25rem; position: relative;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 1.5rem; position: relative;
   overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1.25rem; padding: 0.5rem 1.25rem 1.5rem; scrollbar-width: none;
 }
 .awards__wall::-webkit-scrollbar { display: none; }
-.diploma { scroll-snap-align: center; }
-.diploma { padding: 12px; background: linear-gradient(145deg, #3a342c, #2a2620); border: 1px solid rgba(217, 165, 78, 0.45); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9); }
-.diploma__mat {
-  aspect-ratio: 3 / 4; max-height: 420px; width: 100%; margin-inline: auto;
-  background: var(--ivory-2); outline: 1px solid rgba(176, 122, 42, 0.4); outline-offset: -14px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; padding: 2rem; text-align: center; color: var(--ink);
+.award { scroll-snap-align: center; display: flex; flex-direction: column; }
+.diploma {
+  position: relative; display: block; padding: 12px; cursor: zoom-in;
+  background: linear-gradient(145deg, #3d362d, #2a2620); border: 1px solid rgba(217, 165, 78, 0.45);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9); transition: transform 0.5s var(--ease), border-color 0.4s var(--ease);
 }
-.diploma__seal { width: 72px; height: 72px; color: var(--gold); }
-.diploma__label { font-family: var(--serif); font-size: 1.7rem; margin: 0; }
-.diploma__hint { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.diploma__mat { display: block; aspect-ratio: 5 / 7; background: #fbf9f4; padding: 14px; outline: 1px solid rgba(176, 122, 42, 0.35); outline-offset: -7px; }
+.diploma__mat img { width: 100%; height: 100%; object-fit: contain; }
+.diploma__zoom {
+  position: absolute; right: 22px; bottom: 22px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  background: var(--ink); color: var(--gold-light); padding: 0.35rem 0.6rem; opacity: 0; transform: translateY(4px); transition: all 0.35s var(--ease);
+}
+.diploma:hover, .diploma:focus-visible { transform: translateY(-4px); border-color: var(--gold-light); }
+.diploma:hover .diploma__zoom, .diploma:focus-visible .diploma__zoom { opacity: 1; transform: none; }
+.award__text { padding-top: 1.4rem; }
+.award__year { font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--gold-light); margin: 0 0 0.4rem; }
+.award__title { font-size: 1.45rem; line-height: 1.2; color: var(--on-dark); margin-bottom: 0.5rem; }
+.award__org { font-size: 0.88rem; color: var(--on-dark-muted); margin-bottom: 0.8rem; }
+.award__work { font-size: 0.92rem; color: var(--on-dark); margin: 0; padding-top: 0.8rem; border-top: 1px solid var(--line-dark); }
+.award__work span { color: var(--gold-light); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-right: 0.3rem; }
+
+.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 760px); max-height: 92vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(20, 18, 16, 0.88); backdrop-filter: blur(4px); }
+.lightbox img { display: block; max-width: 100%; max-height: 88vh; width: auto; height: auto; margin: 0 auto; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
+.lightbox form { position: absolute; top: -52px; right: 0; }
+.lightbox__close { width: 44px; height: 44px; border: 1px solid rgba(245, 240, 230, 0.4); background: transparent; color: var(--on-dark); font-size: 1.6rem; line-height: 1; cursor: pointer; border-radius: 50%; }
+.lightbox__close:hover { border-color: var(--gold-light); color: var(--gold-light); }
+.lightbox[open] { animation: rise 0.4s var(--ease); }
+
+/* Oznaczenie nagrodzonej realizacji */
+.project figure { position: relative; }
+.project__badge {
+  position: absolute; top: 12px; left: 12px; z-index: 2; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  background: var(--ink); color: var(--gold-light); padding: 0.4rem 0.65rem; border: 1px solid rgba(217, 165, 78, 0.5);
+}
+.ref-list__award { color: var(--gold-text); font-weight: 600; }
 
 /* =========================================================
    9. Dla kogo
@@ -479,9 +506,6 @@ address { font-style: normal; }
   .projects__grid { grid-template-columns: 1fr 1fr; }
   .project__media { aspect-ratio: 4 / 5; }
   .field-row { grid-template-columns: 1fr 1fr; }
-  .awards__wall { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; overflow: visible; margin-inline: auto; padding: 0; max-width: 980px; }
-  .diploma__mat { padding: 1.2rem; }
-  .diploma__label { font-size: 1.4rem; }
 }
 
 @media (min-width: 768px) {
@@ -491,6 +515,7 @@ address { font-style: normal; }
   .facts__item:first-child { padding-left: 0; border-left: 0; }
   .facts__item:nth-child(n + 3) { grid-column: auto; margin-top: 0; border-top: 0; padding-left: 1.5rem; border-left: 1px solid var(--line-dark); }
   .ref-list__items { columns: 2; }
+  .awards__wall { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 2rem; overflow: visible; margin-inline: auto; padding: 0; max-width: 1080px; }
   .section-head--row { grid-template-columns: 1.3fr 1fr; gap: 3rem; }
   .section-head--row .section-head__lead { margin: 0 0 0.4rem; }
   .audience__grid { grid-template-columns: repeat(3, 1fr); border-top: 0; }
@@ -543,7 +568,7 @@ address { font-style: normal; }
   .ref-list__items { columns: 3; }
 
   .contact__grid { grid-template-columns: 1fr 1.05fr; gap: 6rem; }
-  .awards__wall { gap: 2.5rem; }
+  .awards__wall { gap: 3rem; }
 }
 
 @media (min-width: 1280px) {

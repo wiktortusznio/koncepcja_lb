@@ -120,3 +120,21 @@ form?.addEventListener('submit', (e) => {
     }
   }
 });
+
+/* Powiększanie dyplomów */
+const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
+const dialogImg = document.querySelector<HTMLImageElement>('[data-lightbox-img]');
+if (dialog && dialogImg && typeof dialog.showModal === 'function') {
+  document.querySelectorAll<HTMLAnchorElement>('[data-lightbox]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const img = link.querySelector('img');
+      dialogImg.src = link.href;
+      dialogImg.alt = img?.alt || '';
+      dialog.showModal();
+    });
+  });
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+}

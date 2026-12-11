@@ -160,6 +160,7 @@ const demoForm = !site.web3formsKey;
                   <Photo file={p.file} alt={`${p.name}, ${p.place}`} label={p.name} width={900} height={1100} />
                   <span class="project__frame" aria-hidden="true"></span>
                 </div>
+                {p.award && <span class="project__badge">{p.award}</span>}
                 <figcaption>
                   <span class="project__cat">{catLabel[p.cat]}</span>
                   <span class="project__name">{p.name}</span>
@@ -181,7 +182,7 @@ const demoForm = !site.web3formsKey;
             {site.allProjects.map((p) => (
               <li data-cat={p.cat}>
                 <span class="ref-list__name">{p.name}</span>
-                <span class="ref-list__cat">{catLabel[p.cat]}</span>
+                <span class="ref-list__cat">{catLabel[p.cat]}{p.award && <span class="ref-list__award"> · {p.award}</span>}</span>
               </li>
             ))}
           </ol>
@@ -197,19 +198,21 @@ const demoForm = !site.web3formsKey;
           <h2 id="awards-title" class="h2">Nagrody i wyróżnienia</h2>
           <Ornament />
         </div>
+        <p class="awards__lead reveal">Laury Konserwatorskie Lubelskiego Wojewódzkiego Konserwatora Zabytków oraz wyróżnienie w konkursie „DOM 2011” o Kryształową Cegłę.</p>
         <ul class="awards__wall">
           {site.awards.map((a, i) => (
-            <li class="diploma reveal" style={`--d:${i * 120}ms`}>
-              <div class="diploma__mat">
-                <svg class="diploma__seal" viewBox="0 0 80 80" fill="none" stroke="currentColor" aria-hidden="true">
-                  <circle cx="40" cy="40" r="30" stroke-width="1" />
-                  <circle cx="40" cy="40" r="25" stroke-width="0.6" stroke-dasharray="1.5 2.5" />
-                  <path d="M28 46V36a12 12 0 0 1 24 0v10" stroke-width="1.2" />
-                  <path d="M24 46h32" stroke-width="1.2" />
-                </svg>
-                <p class="diploma__label">{a.label}</p>
-                <p class="todo">DO UZUPEŁNIENIA</p>
-                <p class="diploma__hint">skan dyplomu z obecnej strony</p>
+            <li class="award reveal" style={`--d:${i * 120}ms`}>
+              <a class="diploma" href={url(`zdjecia/${a.file}`)} data-lightbox aria-label={`Powiększ dyplom: ${a.title} ${a.year}`}>
+                <span class="diploma__mat">
+                  <img src={url(`zdjecia/${a.file}`)} alt={`Dyplom: ${a.title} ${a.year}`} width="700" height="990" loading="lazy" decoding="async" />
+                </span>
+                <span class="diploma__zoom" aria-hidden="true">Powiększ</span>
+              </a>
+              <div class="award__text">
+                <p class="award__year">{a.year}</p>
+                <h3 class="award__title">{a.title}</h3>
+                <p class="award__org">{a.org}</p>
+                <p class="award__work"><span>Realizacja:</span> {a.work}</p>
               </div>
             </li>
           ))}
@@ -314,6 +317,11 @@ const demoForm = !site.web3formsKey;
       </div>
     )}
   </footer>
+
+  <dialog class="lightbox" data-lightbox-dialog aria-label="Podgląd dyplomu">
+    <form method="dialog"><button class="lightbox__close" aria-label="Zamknij podgląd">×</button></form>
+    <img src="" alt="" data-lightbox-img />
+  </dialog>
 
   <!-- Przyciski zawsze pod ręką na telefonie -->
   <div class="callbar" aria-label="Szybki kontakt">

@@ -27,11 +27,15 @@ Jeśli masz wybór, bierz największą wersję zdjęcia (najlepiej od 1200 px sz
 | `kamienica-rynek4.jpg` | Kamienica Rynek 4 w Lublinie (Trybunalska) | Realizacje | pionowe 4:5 |
 | `zoo-zamosc.jpg` | ZOO w Zamościu | Realizacje | pionowe 4:5 |
 | `o-firmie.jpg` | Dowolne zdjęcie z realizacji (np. detal, ekipa przy pracy) | Sekcja „O firmie”, łuk | pionowe 10:13 |
-| `lubren-logo.png` | Prawdziwe logo firmy (gryf + napis), przezroczyste tło | Nagłówek i stopka; gryf także jako ikonka karty przeglądarki | 310×68 px |
+| `lubren-logo.png` | Oryginalne logo (mały plik 310×68 px, skrzydło gryfa ucięte u góry) | Nieużywane – zostawione jako źródło | – |
+| `lubren-logo.svg` | Logo odtworzone wektorowo na podstawie oryginału (ostre w każdym rozmiarze) | Nagłówek i stopka; gryf także jako ikonka karty | – |
+| `laur-2015.jpg` | Laur Konserwatorski 2015 | Nagrody i wyróżnienia | pionowe |
+| `laur-2013.jpg` | Laur Konserwatorski 2013 | Nagrody i wyróżnienia | pionowe |
+| `wyroznienie.jpg` | Wyróżnienie „DOM 2011” o Kryształową Cegłę | Nagrody i wyróżnienia | pionowe |
 
 Na telefonie zdjęcia realizacji są poziome (4:3), na komputerze pionowe (4:5). Ważny element
 (np. wieża, fasada) najlepiej, żeby był mniej więcej na środku zdjęcia.
 
 ## Na później (wersja docelowa)
 - Zdjęcia w formacie WebP w dwóch rozmiarach (800 i 1600 px) dla szybszego ładowania.
-- Skany dyplomów do sekcji „Nagrody i wyróżnienia” (teraz są 3 zaślepki).
+- Logo w oryginalnym pliku wektorowym (SVG, PDF, AI lub EPS) od firmy – wtedy podmienimy odtworzoną wersję na oryginał.
