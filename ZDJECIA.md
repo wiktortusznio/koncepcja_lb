@@ -6,7 +6,7 @@ z nazwą obiektu i nazwą pliku. Po wgraniu zdjęcia zaślepka sama znika. **Nie
 ## Jak zapisać zdjęcia
 
 1. Pobierz zdjęcia z galerii na obecnej stronie firmy.
-2. Zapisz je w folderze `public/zdjecia/` **dokładnie pod nazwami z tabeli** (małe litery, bez polskich znaków, rozszerzenie `.jpg`).
+2. Zapisz je w folderze `public/zdjecia/` **dokładnie pod nazwami z tabeli** (małe litery, bez polskich znaków, rozszerzenie `.jpg`). Uwaga na podwójne rozszerzenie: system czasem ukrywa „.jpg”, przez co plik zapisuje się jako `hero.jpg.jpg` i strona go nie widzi.
 3. Na GitHubie: wejdź w folder `public/zdjecia` → **Add file → Upload files** → przeciągnij pliki → **Commit changes** (na gałęzi `main`).
 4. Po około 1–2 minutach strona sama się przebuduje i zdjęcia się pojawią.
 
@@ -27,6 +27,7 @@ Jeśli masz wybór, bierz największą wersję zdjęcia (najlepiej od 1200 px sz
 | `kamienica-rynek4.jpg` | Kamienica Rynek 4 w Lublinie (Trybunalska) | Realizacje | pionowe 4:5 |
 | `zoo-zamosc.jpg` | ZOO w Zamościu | Realizacje | pionowe 4:5 |
 | `o-firmie.jpg` | Dowolne zdjęcie z realizacji (np. detal, ekipa przy pracy) | Sekcja „O firmie”, łuk | pionowe 10:13 |
+| `lubren-logo.png` | Prawdziwe logo firmy (gryf + napis), przezroczyste tło | Nagłówek i stopka; gryf także jako ikonka karty przeglądarki | 310×68 px |
 
 Na telefonie zdjęcia realizacji są poziome (4:3), na komputerze pionowe (4:5). Ważny element
 (np. wieża, fasada) najlepiej, żeby był mniej więcej na środku zdjęcia.

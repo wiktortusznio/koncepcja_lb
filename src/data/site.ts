@@ -12,6 +12,9 @@ export const site = {
   tagline: 'Konserwacja zabytków · Budownictwo',
   since: 2005,
 
+  /** Prawdziwe logo firmy (gryf + napis), przezroczyste tło. */
+  logo: { file: 'zdjecia/lubren-logo.png', alt: 'LUBREN', width: 310, height: 68 },
+
   phone: '(81) 525 26 17',
   phoneHref: 'tel:+48815252617',
   email: 'biuro@lubren.pl',

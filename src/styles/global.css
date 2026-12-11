@@ -116,12 +116,11 @@ address { font-style: normal; }
 .ornament--left { margin-left: 0; max-width: 220px; }
 .ornament--left .ornament__line:first-child { display: none; }
 
-/* ---------- Logo ---------- */
-.logo { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--gold-light); }
-.logo__mark { width: 30px; height: 33px; flex: none; }
-.logo__text { display: flex; flex-direction: column; line-height: 1; }
-.logo__name { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; letter-spacing: 0.26em; margin-right: -0.26em; }
-.logo__sub { font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase; margin-top: 0.35rem; color: var(--on-dark-muted); }
+/* ---------- Logo (prawdziwe logo firmy, przezroczyste tło) ---------- */
+.logo { display: inline-flex; align-items: center; }
+.logo__img { height: 34px; width: auto; }
+@media (min-width: 1024px) { .logo__img { height: 38px; } }
+.footer .logo__img { height: 40px; }
 
 /* ---------- Zdjęcia + zaślepki ---------- */
 .photo { position: relative; overflow: hidden; background: var(--paper); width: 100%; height: 100%; }
@@ -162,8 +161,6 @@ address { font-style: normal; }
 .header__inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
 .header__logo { text-decoration: none; }
 .header.is-scrolled { background: rgba(245, 240, 230, 0.94); box-shadow: 0 1px 0 var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.header.is-scrolled .logo { color: var(--gold-text); }
-.header.is-scrolled .logo__sub { color: var(--muted); }
 .header.is-scrolled .burger__lines,
 .header.is-scrolled .burger__lines::before,
 .header.is-scrolled .burger__lines::after { background: var(--ink); }
@@ -189,7 +186,6 @@ address { font-style: normal; }
 .menu-open .nav { opacity: 1; visibility: visible; transform: none; }
 .menu-open { overflow: hidden; }
 .menu-open .header { background: var(--ink); box-shadow: none; }
-.menu-open .header .logo { color: var(--gold-light); }
 .menu-open .burger__lines::before, .menu-open .burger__lines::after { background: var(--on-dark) !important; }
 .nav ul { display: flex; flex-direction: column; }
 .nav li a {
