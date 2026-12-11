@@ -1,0 +1,333 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Logo from '../components/Logo.astro';
+import Ornament from '../components/Ornament.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+
+const catLabel = Object.fromEntries(site.categories.map((c) => [c.id, c.label]));
+const countFor = (id: string) => site.allProjects.filter((p) => p.cat === id).length;
+const demoForm = !site.web3formsKey;
+---
+<Base>
+  <a class="skip" href="#tresc">Przejdź do treści</a>
+
+  <!-- 1. Pasek o koncepcji -->
+  {site.demo && (
+    <div class="concept-bar">
+      <p>
+        {site.concept.text}
+        <a href={site.concept.url} rel="noopener">{site.concept.author.toLowerCase()}.com</a>
+      </p>
+    </div>
+  )}
+
+  <!-- 2. Nawigacja -->
+  <header class="header" data-header>
+    <div class="header__inner wrap">
+      <a href="#top" class="header__logo" aria-label="LUBREN – początek strony"><Logo /></a>
+      <nav class="nav" id="menu" aria-label="Główna nawigacja">
+        <ul>
+          {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+        <a href="#kontakt" class="btn btn--gold nav__cta">Zapytanie ofertowe</a>
+        <a href={site.phoneHref} class="nav__phone">{site.phone}</a>
+      </nav>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>
+        <span class="burger__lines" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="tresc">
+    <!-- 3. Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__backdrop" data-parallax="0.25" aria-hidden="true">
+        <img src={url(`zdjecia/${site.hero.image.file}`)} alt="" onerror="this.remove()" />
+      </div>
+      <div class="hero__grain" aria-hidden="true"></div>
+
+      <div class="hero__inner wrap">
+        <div class="hero__text">
+          <p class="eyebrow eyebrow--light hero__eyebrow">{site.hero.eyebrow}</p>
+          <h1 id="hero-title" class="hero__title">
+            {site.hero.titleStart} <em>{site.hero.titleAccent}</em>
+          </h1>
+          <p class="hero__lead">{site.hero.lead}</p>
+          <div class="hero__actions">
+            <a href="#realizacje" class="btn btn--gold">Zobacz realizacje</a>
+            <a href="#kontakt" class="btn btn--ghost-light">Zapytanie ofertowe</a>
+          </div>
+        </div>
+
+        <figure class="hero__figure">
+          <div class="hero__arch" data-parallax="-0.06">
+            <Photo
+              file={site.hero.image.file}
+              alt={site.hero.image.alt}
+              label={site.hero.image.label}
+              eager
+              class="photo--dark"
+            />
+          </div>
+          <figcaption class="hero__caption"><span>Realizacja</span> {site.hero.image.label}</figcaption>
+        </figure>
+      </div>
+
+      <!-- 4. Pasek faktów -->
+      <div class="facts wrap" aria-label="Najważniejsze fakty">
+        <ul class="facts__list">
+          {site.facts.map((f) => (
+            <li class:list={['facts__item', { 'facts__item--small': f.small }]}>
+              <strong>{f.value}</strong>
+              <span>{f.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. O firmie -->
+    <section class="section about" id="o-firmie" aria-labelledby="about-title">
+      <div class="wrap about__grid">
+        <figure class="about__figure reveal">
+          <div class="about__arch">
+            <Photo file={site.about.image.file} alt={site.about.image.alt} label={site.about.image.label} width={1000} height={1300} />
+          </div>
+        </figure>
+        <div class="about__text reveal">
+          <p class="eyebrow">O firmie</p>
+          <h2 id="about-title" class="h2">{site.about.title}</h2>
+          <Ornament class="ornament--left" />
+          {site.about.paragraphs.map((p, i) => <p class:list={{ 'dropcap': i === 0 }}>{p}</p>)}
+          <blockquote class="about__quote">
+            <p>{site.about.quote}</p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Oferta -->
+    <section class="section offer" id="oferta" aria-labelledby="offer-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Oferta</p>
+          <h2 id="offer-title" class="h2">Zakres naszych prac</h2>
+          <p class="section-head__lead">Od konserwacji zabytkowych świątyń po budowę obiektów pod klucz i infrastrukturę miejską.</p>
+        </div>
+        <div class="offer__grid">
+          {site.offer.map((o) => (
+            <article class:list={['offer-card', 'reveal', { 'offer-card--featured': o.featured }]}>
+              <span class="offer-card__num" aria-hidden="true">{o.numeral}</span>
+              {o.featured && <p class="offer-card__badge">Specjalizacja</p>}
+              <h3 class="offer-card__title">{o.title}</h3>
+              {o.intro && <p class="offer-card__intro">{o.intro}</p>}
+              <ul class="offer-card__list">
+                {o.items.map((it) => <li>{it}</li>)}
+              </ul>
+              {o.featured && <a href="#realizacje" class="link-arrow">Zobacz obiekty zabytkowe</a>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Realizacje -->
+    <section class="section projects" id="realizacje" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="eyebrow">Wybrane realizacje</p>
+            <h2 id="projects-title" class="h2">Od cerkwi po operę</h2>
+          </div>
+          <p class="section-head__lead">{site.allProjects.length} obiektów z lat 2005–2015 – od Lubelszczyzny po Warszawę, Radom i Przemyśl.</p>
+        </div>
+
+        <div class="filters reveal" role="group" aria-label="Filtruj realizacje" data-filters>
+          <button type="button" class="chip" aria-pressed="true" data-filter="all">Wszystkie <span>{site.allProjects.length}</span></button>
+          {site.categories.map((c) => (
+            <button type="button" class="chip" aria-pressed="false" data-filter={c.id}>{c.label} <span>{countFor(c.id)}</span></button>
+          ))}
+        </div>
+
+        <ul class="projects__grid" data-grid>
+          {site.featuredProjects.map((p) => (
+            <li class="project reveal" data-cat={p.cat}>
+              <figure>
+                <div class="project__media">
+                  <Photo file={p.file} alt={`${p.name}, ${p.place}`} label={p.name} width={900} height={1100} />
+                  <span class="project__frame" aria-hidden="true"></span>
+                </div>
+                <figcaption>
+                  <span class="project__cat">{catLabel[p.cat]}</span>
+                  <span class="project__name">{p.name}</span>
+                  <span class="project__place">{p.place}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <p class="projects__empty" data-empty hidden>W tej kategorii nie mamy jeszcze zdjęć – zobacz pełną listę obiektów poniżej.</p>
+
+        <details class="ref-list reveal" data-reflist>
+          <summary>
+            <span class="ref-list__title">Pełna lista realizacji 2005–2015</span>
+            <span class="ref-list__count"><span data-count>{site.allProjects.length}</span> obiektów</span>
+            <span class="ref-list__icon" aria-hidden="true"></span>
+          </summary>
+          <ol class="ref-list__items">
+            {site.allProjects.map((p) => (
+              <li data-cat={p.cat}>
+                <span class="ref-list__name">{p.name}</span>
+                <span class="ref-list__cat">{catLabel[p.cat]}</span>
+              </li>
+            ))}
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- 8. Nagrody -->
+    <section class="section awards" id="nagrody" aria-labelledby="awards-title">
+      <div class="wrap">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow eyebrow--light">Uznanie</p>
+          <h2 id="awards-title" class="h2">Nagrody i wyróżnienia</h2>
+          <Ornament />
+        </div>
+        <ul class="awards__wall">
+          {site.awards.map((a, i) => (
+            <li class="diploma reveal" style={`--d:${i * 120}ms`}>
+              <div class="diploma__mat">
+                <svg class="diploma__seal" viewBox="0 0 80 80" fill="none" stroke="currentColor" aria-hidden="true">
+                  <circle cx="40" cy="40" r="30" stroke-width="1" />
+                  <circle cx="40" cy="40" r="25" stroke-width="0.6" stroke-dasharray="1.5 2.5" />
+                  <path d="M28 46V36a12 12 0 0 1 24 0v10" stroke-width="1.2" />
+                  <path d="M24 46h32" stroke-width="1.2" />
+                </svg>
+                <p class="diploma__label">{a.label}</p>
+                <p class="todo">DO UZUPEŁNIENIA</p>
+                <p class="diploma__hint">skan dyplomu z obecnej strony</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. Dla kogo -->
+    <section class="section audience" aria-labelledby="audience-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Dla kogo pracujemy</p>
+          <h2 id="audience-title" class="h2">Każdy obiekt ma swojego gospodarza</h2>
+        </div>
+        <div class="audience__grid">
+          {site.audiences.map((a) => (
+            <article class="audience__item reveal">
+              <h3>{a.title}</h3>
+              <p class="audience__need">{a.need}</p>
+              <p class="audience__answer">{a.answer}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Kontakt -->
+    <section class="section contact" id="kontakt" aria-labelledby="contact-title">
+      <div class="wrap contact__grid">
+        <div class="contact__info reveal">
+          <p class="eyebrow eyebrow--light">Kontakt</p>
+          <h2 id="contact-title" class="h2">Porozmawiajmy o&nbsp;Twoim obiekcie</h2>
+          <p class="contact__lead">Opisz krótko obiekt i zakres prac. Doradzimy i zaproponujemy rozwiązanie.</p>
+          <a class="contact__phone" href={site.phoneHref}>{site.phone}</a>
+          <a class="contact__mail" href={`mailto:${site.email}`}>{site.email}</a>
+          <address class="contact__address">
+            {site.legalName}<br />
+            {site.address.street}<br />
+            {site.address.postalCode} {site.address.city}
+          </address>
+          <a class="link-arrow link-arrow--light" href={site.mapsUrl} target="_blank" rel="noopener">Otwórz w Mapach</a>
+        </div>
+
+        <form class="form reveal" data-form data-demo={demoForm ? 'true' : 'false'} action="https://api.web3forms.com/submit" method="post" novalidate>
+          <h3 class="form__title">Zapytanie ofertowe</h3>
+          <input type="hidden" name="access_key" value={site.web3formsKey} />
+          <div class="field">
+            <label for="f-name">Imię i nazwisko lub instytucja</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-phone">Telefon</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="f-email">E-mail</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-type">Rodzaj obiektu</label>
+            <select id="f-type" name="object_type">
+              {site.formObjectTypes.map((t) => <option>{t}</option>)}
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg">Opis obiektu i zakresu prac</label>
+            <textarea id="f-msg" name="message" rows="4" required></textarea>
+          </div>
+          <div class="check">
+            <input id="f-consent" name="consent" type="checkbox" required />
+            <label for="f-consent">Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na zapytanie. <a href={url('polityka-prywatnosci/')}>Polityka prywatności</a></label>
+          </div>
+          <button type="submit" class="btn btn--gold btn--block">Wyślij zapytanie</button>
+          <p class="form__msg" role="status" aria-live="polite" data-form-msg></p>
+          {demoForm && <p class="form__demo">Wersja demonstracyjna – formularz nie wysyła wiadomości.</p>}
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Stopka -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <Logo class="logo--light" />
+        <p class="footer__tag">{site.tagline}</p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__head">Dane firmy</p>
+        <p>{site.legalName}<br />{site.address.street}, {site.address.postalCode} {site.address.city}<br />NIP: {site.nip} · REGON: {site.regon}</p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__head">Kontakt</p>
+        <p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+    </div>
+    {site.demo && (
+      <div class="footer__concept wrap">
+        <p>{site.concept.text} <a href={site.concept.url} rel="noopener">{site.concept.author}</a></p>
+      </div>
+    )}
+  </footer>
+
+  <!-- Przyciski zawsze pod ręką na telefonie -->
+  <div class="callbar" aria-label="Szybki kontakt">
+    <a href={site.phoneHref} class="callbar__call">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+      Zadzwoń
+    </a>
+    <a href="#kontakt" class="callbar__ask">Zapytanie ofertowe</a>
+  </div>
+
+  <script define:vars={{ phone: site.phone, email: site.email }}>
+    window.__LUBREN = { phone, email };
+  </script>
+  <script>
+    import '../scripts/main';
+  </script>
+</Base>
