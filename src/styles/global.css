@@ -178,19 +178,22 @@ address { font-style: normal; }
 
 /* Menu – telefon */
 .nav {
-  position: fixed; inset: var(--header-h) 0 0 0; background: var(--ink); padding: 2rem 1.5rem 7rem;
-  display: flex; flex-direction: column; gap: 1.75rem; overflow-y: auto;
+  position: fixed; top: var(--nav-top, var(--header-h)); left: 0; right: 0; bottom: 0;
+  background: var(--ink); padding: 1.5rem 1.5rem calc(2rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line-dark); overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 1.4rem; overflow-y: auto;
   opacity: 0; visibility: hidden; transform: translateY(-8px);
   transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
 }
 .menu-open .nav { opacity: 1; visibility: visible; transform: none; }
 .menu-open { overflow: hidden; }
-.menu-open .header { background: var(--ink); box-shadow: none; }
+.menu-open .header { background: var(--ink); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.menu-open .callbar { display: none; }
 .menu-open .burger__lines::before, .menu-open .burger__lines::after { background: var(--on-dark) !important; }
 .nav ul { display: flex; flex-direction: column; }
 .nav li a {
-  display: block; padding: 0.9rem 0; border-bottom: 1px solid var(--line-dark);
-  font-family: var(--serif); font-size: 1.9rem; color: var(--on-dark); text-decoration: none;
+  display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--line-dark);
+  font-family: var(--serif); font-size: clamp(1.55rem, 6.5vw, 1.8rem); color: var(--on-dark); text-decoration: none;
 }
 .nav__phone { color: var(--gold-light); font-family: var(--serif); font-size: 1.5rem; text-decoration: none; }
 

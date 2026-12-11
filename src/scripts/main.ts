@@ -9,12 +9,18 @@ window.addEventListener('scroll', onScrollHeader, { passive: true });
 
 /* Menu na telefonie */
 const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+/* Menu zaczyna się tuż pod nagłówkiem – także gdy nad nim widać pasek o koncepcji */
+const setNavTop = () => {
+  if (header) document.documentElement.style.setProperty('--nav-top', `${Math.round(header.getBoundingClientRect().bottom)}px`);
+};
+window.addEventListener('resize', () => document.body.classList.contains('menu-open') && setNavTop());
 const closeMenu = () => {
   burger?.setAttribute('aria-expanded', 'false');
   document.body.classList.remove('menu-open');
 };
 burger?.addEventListener('click', () => {
   const open = burger.getAttribute('aria-expanded') !== 'true';
+  if (open) setNavTop();
   burger.setAttribute('aria-expanded', String(open));
   document.body.classList.toggle('menu-open', open);
 });
